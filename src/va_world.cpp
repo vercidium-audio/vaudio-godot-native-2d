@@ -173,6 +173,8 @@ void VAWorld::_bind_methods()
 
 VAWorld::VAWorld()
 {
+    VAAudioBackend::add_device_listener(this);
+
     // The world should only exist at runtime, not in the editor; world stays nullptr and every other method already null-checks it.
     if (IS_EDITOR_HINT())
         return;
