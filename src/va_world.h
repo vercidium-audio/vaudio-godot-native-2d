@@ -84,7 +84,7 @@ private:
     // nullptr while there is no audio backend
     std::unique_ptr<VAReverbEffect> listener_reverb_effect;
 
-    // A grouped EAX's reverb effect, with the gain and pan last calculated for it, which it keeps while its EAX has no listener-relative results
+    // A grouped reverb's reverb effect, with the gain and pan last calculated for it, which it keeps while its reverb has no listener-relative results
     struct GroupedReverbEffect
     {
         std::unique_ptr<VAReverbEffect> effect;
@@ -98,8 +98,8 @@ private:
     void release_effects() override;
     void recreate_effects() override;
 
-    // Where a grouped EAX's reverb comes from relative to the listener, from its listener-relative direction. Per dimension, used by on_reverb_updated
-    Vector3 get_grouped_eax_pan(const VAVector &relative_direction) const;
+    // Where a grouped reverb's reverb comes from relative to the listener, from its listener-relative direction. Per dimension, used by on_reverb_updated
+    Vector3 get_grouped_reverb_pan(const VAVector &relative_direction) const;
 
     static void on_reverb_updated_trampoline(::VAWorld *world);
     void on_reverb_updated();
@@ -223,16 +223,16 @@ public:
 
     VAReverbEffect *get_reverb_effect(::VAEmitter *emitter);
 
-    // Whether the current listener's reverb effect has its first EAX, or never will: no reverb effect, no reverb rays, or outside the bounds. False with no listener. VASourceRelative waits for this
+    // Whether the current listener's reverb effect has its first reverb, or never will: no reverb effect, no reverb rays, or outside the bounds. False with no listener. VASourceRelative waits for this
     bool is_listener_reverb_ready() const;
 
     // Warns once per source (warned tracks it) that uses the listener's reverb effect while the current listener casts no reverb rays, as it then plays without reverb
     void warn_if_listener_casts_no_reverb_rays(const Node *source, bool &warned) const;
 
-    int get_grouped_eax_count() const;
-    float get_grouped_eax_gain_lf(int index) const;
-    float get_grouped_eax_gain_hf(int index) const;
-    float get_grouped_eax_decay_time(int index) const;
+    int get_grouped_reverb_count() const;
+    float get_grouped_reverb_gain_lf(int index) const;
+    float get_grouped_reverb_gain_hf(int index) const;
+    float get_grouped_reverb_decay_time(int index) const;
 
     // Number of completed raytracing passes (OnReverbUpdated callbacks), so tests can wait for fresh results after changing the scene
     int get_raytrace_count() const
@@ -343,11 +343,11 @@ public:
     }
     void set_epsilon(float value);
 
-    int get_maximum_grouped_eax_count() const
+    int get_maximum_grouped_reverb_count() const
     {
-        return maximum_grouped_eax_count;
+        return maximum_grouped_reverb_count;
     }
-    void set_maximum_grouped_eax_count(int value);
+    void set_maximum_grouped_reverb_count(int value);
 
     float get_meters_per_unit() const
     {
@@ -477,7 +477,7 @@ private:
     float epsilon = 0.01f;
     // A collider only inherits a cascading material if its body's collision layer is in this mask. A collider with its own material is always included. 0xFFFFF = all 20 layers. Unlike 3D, there is no render_layers - visuals are never filtered by layer mask in 2D.
     uint32_t collision_layers = 0xFFFFF;
-    int maximum_grouped_eax_count = 3;
+    int maximum_grouped_reverb_count = 3;
     float meters_per_unit = 1.0f;
     float speed_of_sound = 343.0f;
     float master_volume = 1.0f;
