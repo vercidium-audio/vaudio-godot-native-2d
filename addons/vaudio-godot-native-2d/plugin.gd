@@ -3,8 +3,8 @@
 @tool
 extends EditorPlugin
 
-const LOG_TAG = "[vaudio-godot-native-openal-2d]"
-const BIN_DIR = "res://addons/vaudio-godot-native-openal-2d/bin"
+const LOG_TAG = "[vaudio-godot-native-2d]"
+const BIN_DIR = "res://addons/vaudio-godot-native-2d/bin"
 
 var main_plugin: EditorPlugin
 

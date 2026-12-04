@@ -3,7 +3,7 @@
 *.os
 *.obj
 obj/
-addons/vaudio-godot-native-openal-2d/bin/
+addons/vaudio-godot-native-2d/bin/
 devproject/.godot/
 devproject/addons/
 devproject/override.cfg
@@ -29,7 +29,7 @@ user_context.md
 # Mac
 .DS_Store
 addons/.DS_Store
-addons/vaudio-godot-native-openal-2d/.DS_Store
+addons/vaudio-godot-native-2d/.DS_Store
 
 # Build logs
 *.log
