@@ -319,12 +319,6 @@ public:
     }
     void set_bounds_update_distance(float value);
 
-    uint32_t get_collision_layers() const
-    {
-        return collision_layers;
-    }
-    void set_collision_layers(uint32_t value);
-
     Color get_bounds_color() const
     {
         return bounds_color;
@@ -342,6 +336,12 @@ public:
         return epsilon;
     }
     void set_epsilon(float value);
+
+    uint32_t get_collision_layers() const
+    {
+        return collision_layers;
+    }
+    void set_collision_layers(uint32_t value);
 
     int get_maximum_grouped_reverb_count() const
     {

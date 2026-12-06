@@ -89,7 +89,7 @@ private:
 
     bool warned_no_listener_reverb = false;
 
-    // The listener has raytraced it and, if wait_for_own_reverb, this emitter has cast its own reverb rays
+    // The listener has raytraced it and, if wait_for_own_reverb, it has cast its own reverb rays for grouped reverb
     bool has_listener_results(bool wait_for_own_reverb) const;
 
     // Sent to the listener's reverb effect (see VAWorld::get_reverb_effect), which has no reverb yet
@@ -194,7 +194,7 @@ public:
     // Unclamped and outside the VAWorld's bounds, so the SDK doesn't raytrace it and it has no reverb
     bool is_outside_bounds() const;
 
-    // Casts reverb rays but has no reverb results yet
+    // Casts reverb rays but has no reverb yet
     bool is_waiting_for_reverb() const;
 
     // Outside the bounds while emitters_outside_the_world_are_muffled is on. Sources don't start or stop while this is true
