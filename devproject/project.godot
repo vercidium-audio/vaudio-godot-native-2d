@@ -18,6 +18,10 @@ config/name="vaudio-godot-native-2d test project"
 run/main_scene="res://test_scene.tscn"
 config/features=PackedStringArray("4.7")
 
+[audio]
+
+vaudio/backend="FMOD"
+
 [dotnet]
 
 project/assembly_name="vaudio-godot-native-2d test project"
