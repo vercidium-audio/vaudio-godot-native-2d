@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ci0uk184bkivb" path="res://test_controller.gd" id="2_controller"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
-size = Vector2(40, 360)
+size = Vector2(3.333313, 725)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
 radius = 60.0
@@ -25,13 +25,22 @@ script = ExtResource("2_controller")
 [node name="VAWorld" type="VAWorld" parent="." unique_id=176013925]
 position = Vector2(-560, -310)
 bounds_size = Vector2(1120, 620)
+reverb_only = true
 meters_per_unit = 0.1001
 position = Vector2(-560, -310)
 
-[node name="VACustomMaterial" type="VACustomMaterial" parent="VAWorld" unique_id=1927224138]
-material_name = "carpet"
+[node name="Carpet" type="VACustomMaterial" parent="VAWorld" unique_id=1927224138]
 absorption_lf = 0.4
 absorption_hf = 0.6
+
+[node name="VADefaultMaterial" type="VADefaultMaterial" parent="VAWorld" unique_id=392067815]
+material_type = 1
+absorption_lf = 0.31
+absorption_hf = 0.52
+scattering = 0.4
+transmission_lf = 0.5
+transmission_hf = 0.0101
+color = Color(0.37254903, 0.23137255, 0.14117648, 1)
 
 [node name="Listener" type="VAListener" parent="." unique_id=537288614]
 occlusion_ray_count = 1024
@@ -45,6 +54,7 @@ position = Vector2(-400, 0)
 reverb_ray_count = 64
 reverb_bounce_count = 64
 scattering_seed = 1303946308
+reference_distance = 80.0
 streams = Array[AudioStream]([ExtResource("1_speech")])
 looping = true
 autoplay = true
@@ -56,7 +66,7 @@ position = Vector2(372, 19)
 position = Vector2(200, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BrickWall" unique_id=1154796431]
-position = Vector2(-18, 3)
+position = Vector2(-12.5, -8.5)
 scale = Vector2(0.3, 1)
 shape = SubResource("RectangleShape2D_1")
 metadata/vercidium_audio_material = "brick"

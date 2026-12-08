@@ -1,6 +1,8 @@
+// AI-created
+
 #pragma once
 
-#include "al_source2d.h"
+#include "va_player2d.h"
 #include "va_bounds_playback.h"
 
 extern "C"
@@ -10,14 +12,11 @@ extern "C"
 
 using namespace godot;
 
-namespace va_godot
-{
-class VAEmitter;
-}
+namespace va_godot { class VAEmitter; }
 
-class VASourceLeech : public ALSource2D
+class VASourceLeech : public VAPlayer2D
 {
-    GDCLASS(VASourceLeech, ALSource2D);
+    GDCLASS(VASourceLeech, VAPlayer2D);
 
 private:
     // Not owned - the parent VAEmitter this node leeches raytracing results off, resolved once in _enter_tree via get_parent().
@@ -35,23 +34,24 @@ public:
     void _enter_tree() override;
     void _exit_tree() override;
 
-    // Autoplay waits for the parent emitter to be ready to play and inside the bounds
+    // Autoplay waits for the parent emitter to be ready to play and within world bounds
     void _ready() override;
 
     void _process(double delta) override;
 
+    // True if the parent VAEmitter has cast its own reverb and ambience rays
     bool is_raytraced() const;
 
     // See VAEmitter::is_ready_to_play
     bool is_ready_to_play() const;
 
-    // The parent emitter's VAEmitter::is_silenced_by_bounds, using its clamp_position
+    // True if the parent VAEmitter is outside the world bounds, and VAWorld.EmittersOutsideTheWorldAreMuffled=true
     bool is_silenced_by_bounds() const;
 
     // Matches VASource's Play() override: waits until the parent emitter is ready to play, and follows the same bounds rules
     bool play(float start_time = 0.0f) override;
 
-    // Also cancels a play that's waiting, e.g. a loop waiting outside the bounds
+    // Stop playback and cancel pending playback
     void stop() override;
 
     // Current muffling filter state (direct/dry path only); 1.0/1.0 until the listener has raytraced the parent emitter at least once.
