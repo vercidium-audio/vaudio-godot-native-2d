@@ -57,6 +57,17 @@ The FMOD headers are in `common/backend/fmod/inc`. FMOD isn't needed to build, a
 
 To automatically copy the plugin to your game, add your game's path to `.env`, e.g. `VAUDIO_RELEASE_DIR=your-godot-game\addons\vaudio-godot-native-2d`
 
+### Linux builds for older distros
+
+A plain `build-unix.sh` on Linux uses the host's compiler, so the plugin needs a glibc at least as new as the build machine's. To build a plugin that also loads on older distros, pass a clang toolchain with an old-glibc sysroot:
+
+```
+./build-unix.sh --linux-toolchain <toolchain folder>
+./build-unix.sh --arch arm64 --linux-toolchain <toolchain folder>
+```
+
+The toolchain folder holds a sysroot per target (`x86_64-*-linux-*` and `aarch64-*-linux-*`), and the x86_64 one's `bin` folder has `clang`, `clang++`, `ld.lld` and `llvm-ar`. `--arch arm64` cross-builds arm64 on an x86_64 host, and needs `--linux-toolchain`. With SCons directly, pass `linux_toolchain=<toolchain folder>`.
+
 ## Licencing
 
 The Vercidium Audio SDK is free for non-commercial products only. To purchase a licence for commercial use, head over to the [Vercidium Audio website](https://vercidium.com).
