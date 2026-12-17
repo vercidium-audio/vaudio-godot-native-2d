@@ -7,7 +7,7 @@
 
 For Mono Godot (C#), please use [this plugin](https://github.com/vercidium-audio/vaudio-godot-mono-2d/releases).
 
-This repository requires Vercidium Audio v1.12.0 and either OpenAL Soft or FMOD:
+This repository requires Vercidium Audio v1.12.1 and either OpenAL Soft or FMOD:
 - Vercidium Audio SDK from [vercidium.com](https://vercidium.com)
 - OpenAL Soft 1.25.2 from [github.com/kcat/openal-soft](https://github.com/kcat/openal-soft/releases/tag/1.25.2). Linux, Mac and ARM64 libraries are available in the latest [Releases](/releases)
 - FMOD Engine 2.03.x from [fmod.com/download](https://www.fmod.com/download)
@@ -56,6 +56,17 @@ The build expects the Vercidium Audio SDK in `thirdparty/vaudio/lib/{folder}` an
 The FMOD headers are in `common/backend/fmod/inc`. FMOD isn't needed to build, as the plugin loads the FMOD library at runtime.
 
 To automatically copy the plugin to your game, add your game's path to `.env`, e.g. `VAUDIO_RELEASE_DIR=your-godot-game\addons\vaudio-godot-native-2d`
+
+### Linux builds for older distros
+
+A plain `build-unix.sh` on Linux uses the host's compiler, so the plugin needs a glibc at least as new as the build machine's. To build a plugin that also loads on older distros, pass a clang toolchain with an old-glibc sysroot:
+
+```
+./build-unix.sh --linux-toolchain <toolchain folder>
+./build-unix.sh --arch arm64 --linux-toolchain <toolchain folder>
+```
+
+The toolchain folder holds a sysroot per target (`x86_64-*-linux-*` and `aarch64-*-linux-*`), and the x86_64 one's `bin` folder has `clang`, `clang++`, `ld.lld` and `llvm-ar`. `--arch arm64` cross-builds arm64 on an x86_64 host, and needs `--linux-toolchain`. With SCons directly, pass `linux_toolchain=<toolchain folder>`.
 
 ## Licencing
 
