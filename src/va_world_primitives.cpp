@@ -924,7 +924,11 @@ void VAWorld::add_primitive(Node *node, VAMaterialType material, bool use_flat_t
         if (has_own_material || passes_propagation_filter(node, propagateMode))
         {
             if (CollisionShape2D *collision_shape = Object::cast_to<CollisionShape2D>(node))
-                create_primitive(collision_shape, material);
+            {
+                // Godot has no signal for this changing, so toggling it at runtime needs a sync_primitive call
+                if (!collision_shape->is_disabled())
+                    create_primitive(collision_shape, material);
+            }
             else if (Polygon2D *polygon = Object::cast_to<Polygon2D>(node))
                 create_primitive(polygon, material, use_flat_transmission);
             else if (Line2D *line = Object::cast_to<Line2D>(node))
