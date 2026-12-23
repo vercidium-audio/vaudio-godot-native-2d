@@ -21,6 +21,7 @@
 #include "va_debugger_plugin.h"
 #include "va_emitter.h"
 #include "va_engine_util.h"
+#include "va_listener.h"
 
 #include <cmath>
 
@@ -319,6 +320,9 @@ void VAWorld::_process(double delta)
         Vector3 up(0.0f, 0.0f, -1.0f);
 
         manager->set_listener_position(Vector3(position.x, position.y, 0.0f));
+
+        Vector2 velocity = static_cast<VAListener *>(listener)->get_velocity();
+        manager->set_listener_velocity(Vector3(velocity.x, velocity.y, 0.0f));
         manager->set_listener_orientation(forward, up);
     }
 

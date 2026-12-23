@@ -18,6 +18,10 @@ void VAPlayer2D::_bind_methods()
     ClassDB::bind_method(D_METHOD("set_rolloff_factor", "value"), &VAPlayer2D::set_rolloff_factor);
     ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "rolloff_factor", PROPERTY_HINT_RANGE, "0.0,10.0,0.1,or_greater"), "set_rolloff_factor", "get_rolloff_factor");
 
+    ClassDB::bind_method(D_METHOD("get_velocity"), &VAPlayer2D::get_velocity);
+    ClassDB::bind_method(D_METHOD("set_velocity", "value"), &VAPlayer2D::set_velocity);
+    ADD_PROPERTY(PropertyInfo(Variant::VECTOR2, "velocity"), "set_velocity", "get_velocity");
+
     // Script-only alias for `reference_distance` - not exposed in the inspector, see va_player2d.h's get_unit_size().
     ClassDB::bind_method(D_METHOD("get_unit_size"), &VAPlayer2D::get_unit_size);
     ClassDB::bind_method(D_METHOD("set_unit_size", "value"), &VAPlayer2D::set_unit_size);
@@ -41,6 +45,7 @@ void VAPlayer2D::configure_voice(VAVoice &voice)
     // Backend positions are always 3-component - 2D sits on the z=0 plane, matching VAPlayer2D.cs's ConfigureVoice.
     Vector2 position = get_global_position();
     voice.set_position(Vector3(position.x, position.y, 0.0f));
+    voice.set_velocity(Vector3(velocity.x, velocity.y, 0.0f));
 }
 
 void VAPlayer2D::_process(double delta)
@@ -77,4 +82,12 @@ void VAPlayer2D::set_rolloff_factor(float value)
 
     for (auto &voice : voices)
         voice.get()->set_rolloff(value);
+}
+
+void VAPlayer2D::set_velocity(const Vector2 &value)
+{
+    velocity = value;
+
+    for (auto &voice : voices)
+        voice.get()->set_velocity(Vector3(value.x, value.y, 0.0f));
 }

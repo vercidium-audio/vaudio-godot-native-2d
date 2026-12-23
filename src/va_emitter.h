@@ -21,6 +21,9 @@ namespace va_godot
 class VAWorld;
 class VAVisualisation;
 
+// The vector type of this plugin's dimension, for the shared code in common/
+using VAGodotVector = Vector2;
+
 class VAEmitter : public Node2D
 {
     GDCLASS(VAEmitter, Node2D);
